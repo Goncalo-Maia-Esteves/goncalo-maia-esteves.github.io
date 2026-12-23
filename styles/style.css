@@ -11,7 +11,8 @@ body {
   background: #fafafa;
   color: #222;
   text-align: center;
-  padding: 0 1.5rem;
+  padding: 3rem 1.5rem;
+  box-sizing: border-box;
 }
 
 img {
@@ -30,6 +31,50 @@ p {
   max-width: 65ch;
   text-align: justify;
   hyphens: auto;
+}
+
+.links {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.links a {
+  position: relative;
+  padding: 0.6rem;
+  color: inherit;
+}
+
+.icon {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.links a:hover,
+.links a:focus-visible {
+  background: #c98f03;
+  color: #141414;
+}
+
+.links a::after {
+  content: attr(data-tip);
+  display: none;
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.3rem 0.6rem;
+  background: #222;
+  color: #fff;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.links a:hover::after,
+.links a:focus-visible::after {
+  display: block;
 }
 
 @media (prefers-color-scheme: dark) {
